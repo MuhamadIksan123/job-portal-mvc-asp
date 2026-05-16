@@ -1,0 +1,158 @@
+@model List<CompanyJob>
+@{
+    Layout = "/Views/Shared/_DashboardLayout.cshtml";
+    ViewData["Title"] = "Search - Job Portal";
+}
+
+<style>
+    .carousel-cell {
+        margin-right: 20px;
+    }
+</style>
+<header class="text-center mb-5 mt-3">
+    <h1 class="display-5 text-ligth text-white">Explore 10,000 Most Popular Jobs</h1>
+    <form class="d-flex justify-content-center mt-3" method="get" asp-action="Search">
+        <input type="text"
+               name="keyword"
+               value="@ViewBag.Keyword"
+               class="form-control w-50 me-2"
+               placeholder="Quick search your dream job...">
+        <button class="btn btn-warning text-white">Explore Now</button>
+    </form>
+</header>
+
+<h2 class="mb-4 ms-5 text-white">Search Result</h2>
+
+<!-- Jobs Section -->
+<section id="Result" class="container">
+    <div class="row g-4">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var j in Model)
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="bg-white text-dark p-4 shadow-sm h-100"
+                         style="border-radius:20px;">
+
+                        <!-- Company -->
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center"
+                                 style="width:60px;height:60px;overflow:hidden;background:#fff;">
+                                <img src="@(j.Company.Logo ?? "/images/default.jpeg")"
+                                     style="max-width:100%; max-height:100%; object-fit:contain;">
+                            </div>
+                            <div>
+                                <p class="fw-semibold mb-0">@j.Company.Name</p>
+                                <small class="text-muted">
+                                    Posted @(j.CreatedAt?.ToString("MMM dd, yyyy") ?? "-")
+                                </small>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Job Title -->
+                        <h6 class="fw-bold">@j.Name</h6>
+
+                        <!-- Info -->
+                        <div class="mb-3 small">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-clock-fill text-warning"></i>
+                                <span>@j.Type</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mt-1">
+                                <i class="bi bi-geo-alt-fill text-primary"></i>
+                                <span>@j.Location</span>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Footer -->
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>
+                                    Rp @string.Format("{0:N0}", j.Salary ?? 0)
+                                </strong>
+                                 <div class="d-flex align-items-center gap-2 small">
+                                    <div class="text-muted">/month </div>
+                                    @if (j.IsOpen)
+                                    {
+                                        <span class="badge bg-success">
+                                            Open
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            Closed
+                                        </span>
+                                    }
+                                </div>
+                            </div>
+                            <a class="btn btn-warning text-white rounded-pill px-3 py-1 fw-bold"
+                               asp-controller="Home"
+                               asp-action="Detail"
+                               asp-route-id="@j.Id">
+                                Details
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <!-- EMPTY STATE -->
+            <div class="text-center text-white py-5">
+                <h5 class="fw-semibold mb-2">Tidak ada hasil</h5>
+                <p class="mb-0">Pekerjaan yang Anda cari belum tersedia.</p>
+            </div>
+        }
+    </div>
+</section>
+
+@if (Model != null && Model.Any())
+{
+    <nav class="mt-5">
+        <p class="text-white text-center">
+            Page @ViewBag.CurrentPage of @ViewBag.TotalPage
+        </p>
+
+        <ul class="pagination justify-content-center">
+
+            <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+                <a class="page-link"
+                   asp-action="Search"
+                   asp-route-page="@(ViewBag.CurrentPage - 1)"
+                   asp-route-keyword="@ViewBag.Keyword">
+                    &laquo;
+                </a>
+            </li>
+
+            @for (int i = 1; i <= ViewBag.TotalPage; i++)
+            {
+                <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="Search"
+                       asp-route-page="@i"
+                       asp-route-keyword="@ViewBag.Keyword">
+                        @i
+                    </a>
+                </li>
+            }
+
+            <li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPage ? "disabled" : "")">
+                <a class="page-link"
+                   asp-action="Search"
+                   asp-route-page="@(ViewBag.CurrentPage + 1)"
+                   asp-route-keyword="@ViewBag.Keyword">
+                    &raquo;
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+}
+

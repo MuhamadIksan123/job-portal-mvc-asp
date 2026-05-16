@@ -1,0 +1,143 @@
+@{
+    Layout = "/Views/Shared/_DashboardLayout.cshtml";
+    ViewData["Title"] = "Category - Job Portal";
+}
+
+
+<style>
+    body {
+        background: radial-gradient(circle at top right, #1d0f4a, #05001c);
+    }
+
+    .about-wrapper {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 15px;
+    }
+
+    .about-card {
+        background: #0c0636;
+        border-radius: 28px;
+        padding: 50px;
+        max-width: 900px;
+        width: 100%;
+        box-shadow: 0 25px 80px rgba(0,0,0,.5);
+    }
+
+    .about-title {
+        color: #fff;
+        font-weight: 800;
+    }
+
+    .about-subtitle {
+        color: #ff7a29;
+        font-weight: 600;
+        letter-spacing: .5px;
+    }
+
+    .about-text {
+        color: #b6b3d8;
+        line-height: 1.8;
+        font-size: 15px;
+    }
+
+    .about-highlight {
+        background: linear-gradient(135deg, #ff7a29, #ff9a5c);
+        border-radius: 18px;
+        padding: 25px;
+        color: #fff;
+    }
+
+    .about-highlight h5 {
+        font-weight: 700;
+    }
+
+    .about-highlight p {
+        font-size: 14px;
+        margin-bottom: 0;
+    }
+
+    .feature-box {
+        background: #120a4f;
+        border-radius: 18px;
+        padding: 20px;
+        height: 100%;
+        transition: .3s;
+    }
+
+    .feature-box:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    }
+
+    .feature-title {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .feature-text {
+        color: #a9a6df;
+        font-size: 14px;
+    }
+</style>
+
+<section class="about-wrapper">
+    <div class="about-card">
+
+        <!-- HEADER -->
+        <div class="text-center mb-5">
+            <h2 class="about-title mt-2">We Help You Build Your Dream Career</h2>
+            <p class="about-text mt-3">
+                JOBANK is a modern job portal platform designed to connect
+                job seekers with trusted companies efficiently, securely,
+                and seamlessly.
+            </p>
+        </div>
+
+        <!-- MISSION -->
+        <div class="about-highlight mb-5">
+            <h5>Our Mission</h5>
+            <p>
+                To empower millions of people worldwide by providing
+                access to meaningful job opportunities and helping them
+                grow their careers with confidence.
+            </p>
+        </div>
+
+        <!-- FEATURES -->
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <h6 class="feature-title">Smart Job Matching</h6>
+                    <p class="feature-text">
+                        Discover job opportunities that truly match
+                        your skills, experience, and preferred location.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <h6 class="feature-title">Verified Companies</h6>
+                    <p class="feature-text">
+                        All companies are verified to ensure a safe
+                        and trustworthy job application experience.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <h6 class="feature-title">Career Growth</h6>
+                    <p class="feature-text">
+                        More than just finding a job, we help you
+                        grow, improve, and achieve long-term success.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

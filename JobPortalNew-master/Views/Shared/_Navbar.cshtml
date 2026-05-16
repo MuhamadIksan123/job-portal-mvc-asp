@@ -1,0 +1,170 @@
+@using System.Security.Claims
+
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    var currentUser = await UserManager.GetUserAsync(User);
+    var photo = currentUser?.Avatar ?? "/images/default.jpeg";
+    var name = currentUser?.Name ?? "Unknown";
+
+}
+
+<style>
+    .navbar-custom {
+        background: linear-gradient(90deg,#0b0436,#16075f);
+    }
+    .navbar-custom .nav-link {
+        color: #c9c9d6;
+        font-weight: 500;
+        transition: .25s;
+    }
+
+    .navbar-custom .nav-link:hover,
+    .navbar-custom .nav-link.active {
+        color: #fff;
+    }
+
+    .btn-signup {
+        background: #FF6B2C;
+        color: #fff;
+    }
+
+    .user-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.1;
+    }
+
+    .user-role {
+        font-size: 12px;
+        color: #c9c9d6;
+    }
+
+    .dropdown-toggle::after {
+        display: none;
+    }
+
+    /* RESPONSIVE FIX */
+    @@media (max-width: 991px) {
+        .navbar-nav.position-absolute {
+            position: static !important;
+            transform: none !important;
+            margin-top: 12px;
+        }
+    }</style>
+
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Identity
+
+<nav class="navbar navbar-expand-lg navbar-custom px-4 py-3">
+    <div class="container-fluid position-relative">
+
+        <!-- LEFT : LOGO -->
+        <a class="navbar-brand fw-bold text-white" asp-action="Dashboard">
+            JOBANK
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <!-- CENTER : MENU (TRUE CENTER) -->
+            <ul class="navbar-nav position-absolute start-50 translate-middle-x">
+                <li class="nav-item">
+                    <a asp-area="Employer" asp-controller="Home" asp-action="Dashboard" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-area="Employer" asp-controller="Home" asp-action="Search" class="nav-link">Search</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-area="Employer" asp-controller="Home" asp-action="Bookmark" class="nav-link">Bookmark</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-area="Employer" asp-controller="Home" asp-action="Contact" class="nav-link">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a asp-area="Employer" asp-controller="Home" asp-action="About" class="nav-link">About</a>
+                </li>
+            </ul>
+
+            <!-- RIGHT : USER -->
+            <div class="ms-auto d-flex align-items-center">
+
+                @if (User.Identity != null && User.Identity.IsAuthenticated)
+                {
+                    var role = User.FindFirst(ClaimTypes.Role)?.Value ?? "User";
+
+                    <div class="dropdown">
+                        <a href="#"
+                           class="d-flex align-items-center text-decoration-none dropdown-toggle"
+                           data-bs-toggle="dropdown">
+
+                            <div class="text-end me-2">
+                                <div class="user-name">@name</div>
+                                <div class="user-role">@role</div>
+                            </div>
+
+                            <img src="@photo"
+                                 width="42"
+                                 height="42"
+                                 class="rounded-circle border border-2 border-light" />
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end shadow">
+                            <li>
+                                <a class="dropdown-item" asp-controller="User" asp-action="Update">
+                                    Edit Profile
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" asp-controller="Home" asp-action="Index">
+                                    Dashboard
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form asp-area="Identity"
+                                      asp-page="/Account/Logout"
+                                      asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                                      method="post">
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        Sign Out
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    <a asp-area="Identity" asp-controller="Account" asp-action="Login" class="btn btn-outline-light me-2">
+                        Sign In
+                    </a>
+                    <a asp-area="Identity" asp-controller="Account" asp-action="Register" class="btn btn-signup">
+                        Sign Up
+                    </a>
+                }
+
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const currentPath = window.location.pathname.toLowerCase();
+
+        document.querySelectorAll(".navbar-custom .nav-link").forEach(link => {
+            const href = link.getAttribute("href")?.toLowerCase();
+
+            if (href && currentPath === href) {
+                link.classList.add("active");
+            }
+        });
+    });
+</script>

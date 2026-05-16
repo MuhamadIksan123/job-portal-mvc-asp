@@ -1,0 +1,18 @@
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+@if (TempData["success"] != null)
+{
+    <script>
+        toastr.success('@TempData["success"]');
+    </script>
+    TempData.Remove("success");
+}
+
+@if (TempData["error"] != null)
+{
+    <script>
+        toastr.error('@TempData["error"]');
+    </script>
+    TempData.Remove("error");
+}

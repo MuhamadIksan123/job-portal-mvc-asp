@@ -1,0 +1,48 @@
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.Models\bin\Debug\net8.0\JobPortalNew.Models.deps.json
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.Models\bin\Debug\net8.0\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.Models\bin\Debug\net8.0\JobPortalNew.Models.pdb
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.AssemblyInfoInputs.cache
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.AssemblyInfo.cs
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.csproj.CoreCompileInputs.cache
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.Models\obj\Debug\net8.0\refint\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.pdb
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.Models\obj\Debug\net8.0\ref\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.csproj.AssemblyReference.cache
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.Models\bin\Debug\net8.0\JobPortalNew.Models.deps.json
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.Models\bin\Debug\net8.0\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.Models\bin\Debug\net8.0\JobPortalNew.Models.pdb
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.csproj.AssemblyReference.cache
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.AssemblyInfoInputs.cache
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.AssemblyInfo.cs
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.csproj.CoreCompileInputs.cache
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.Models\obj\Debug\net8.0\refint\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.pdb
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.Models\obj\Debug\net8.0\ref\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.Models\bin\Debug\net8.0\JobPortalNew.Models.deps.json
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.Models\bin\Debug\net8.0\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.Models\bin\Debug\net8.0\JobPortalNew.Models.pdb
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.csproj.AssemblyReference.cache
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.AssemblyInfoInputs.cache
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.AssemblyInfo.cs
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.csproj.CoreCompileInputs.cache
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.Models\obj\Debug\net8.0\refint\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.pdb
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.Models\obj\Debug\net8.0\ref\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.Models\bin\Debug\net8.0\JobPortalNew.Models.deps.json
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.Models\bin\Debug\net8.0\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.Models\bin\Debug\net8.0\JobPortalNew.Models.pdb
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.csproj.AssemblyReference.cache
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.AssemblyInfoInputs.cache
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.AssemblyInfo.cs
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.csproj.CoreCompileInputs.cache
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.Models\obj\Debug\net8.0\refint\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.Models\obj\Debug\net8.0\JobPortalNew.Models.pdb
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.Models\obj\Debug\net8.0\ref\JobPortalNew.Models.dll

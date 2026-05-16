@@ -1,0 +1,35 @@
+@{
+    Layout = "/Views/Shared/_DashboardLayout.cshtml";
+    ViewData["Title"] = "Apply - Job Portal";
+
+    var title = "Well, Great Work!";
+    var message = "We have received your application and the recruiter will review in a couple business days";
+    var backUrl = "#"; // dummy link
+}
+
+    <!-- CONTENT -->
+    <div class="container flex-grow-1 d-flex align-items-center justify-content-center">
+        <div class="text-center">
+
+            <!-- IMAGE -->
+            <img src="/images/backgrounds/hero_success.png"
+                 alt="Success"
+                 class="img-fluid mb-4"
+                 style="max-width:330px">
+
+            <!-- TEXT -->
+            <h1 class="fw-semibold text-white mb-3" style="font-size:32px;">
+                @title
+            </h1>
+
+            <p class="text-white mb-4" style="max-width:390px; margin:auto;">
+                @message
+            </p>
+
+            <!-- BUTTON -->
+            <a asp-action="Dashboard" class="btn btn-orange rounded-pill px-4 py-2 fw-semibold">
+                Explore Other Jobs
+            </a>
+
+        </div>
+    </div>

@@ -1,0 +1,131 @@
+@model JobCandidate;
+@{
+    ViewData["Title"] = "Candidate Details";
+
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm rounded-4 p-4 d-flex flex-column gap-4">
+
+                <!-- JOB INFO -->
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="@Model.CompanyJob.Thumbnail"
+                             class="rounded-3"
+                             style="width:120px;height:90px;object-fit:cover;">
+                        <div>
+                            <h4 class="fw-bold mb-1">@Model.CompanyJob.Name</h4>
+                            <p class="text-muted mb-0">@Model.CompanyJob.Category.Name</p>
+                        </div>
+                    </div>
+
+                    <div class="d-none d-md-flex flex-column">
+                        <small class="text-muted">Salary</small>
+                        <strong class="fs-5">
+                            @* Rp @Model.CompanyJob.Salary??.ToString("N0") / mo *@
+                            10.0000
+                        </strong>
+                    </div>
+
+                    <div class="d-none d-md-flex flex-column">
+                        <small class="text-muted">Type</small>
+                        <strong class="fs-5">@Model.CompanyJob.Type</strong>
+                    </div>
+                </div>
+
+                <hr>
+
+                <!-- PROFILE -->
+                <h4 class="fw-bold">My Profile</h4>
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        @if(Model.Candidate.Avatar == null)
+                        {
+                            <img src="/images/default.jpeg"
+                                 class="rounded-circle"
+                                 style="width:70px;height:70px;object-fit:cover;">
+                        } else
+                        {
+                             <img src="@Model.Candidate.Avatar"
+                             class="rounded-circle"
+                             style="width:70px;height:70px;object-fit:cover;">
+                        }
+                       
+                        <div>
+                            <h5 class="fw-bold mb-1">@Model.Candidate.Name</h5>
+                            <small class="text-muted">
+                                @Model.Candidate.Occupation -
+                                @Model.Candidate.Experience yrs exp
+                            </small>
+                        </div>
+                    </div>
+
+                    <span class="px-3 py-2 badge @(Model.IsHired ? "bg-success" : (Model.CompanyJob.IsOpen ? "bg-warning" : "bg-danger"))">
+                        @(Model.IsHired ? "HIRED" : (Model.CompanyJob.IsOpen ? "WAITING" : "REJECTED"))
+                    </span>
+                    </div>
+
+                <!-- DOWNLOAD RESUME -->
+                <div class="mt-3">
+                    <a asp-controller="CompanyJob" asp-action="DownloadResume" asp-route-candidateId="@Model.Id" class="badge bg-primary px-3 py-2 text-decoration-none">
+                      Download Resume
+                    </a>
+                </div>
+
+                <!-- MESSAGE -->
+                <div>
+                    <h5 class="fw-bold mt-3">Message</h5>
+                    <p>@Model.Message</p>
+                </div>
+
+                <!-- RESULT MESSAGE -->
+                @if (Model.IsHired)
+                {
+                    <hr>
+                    <h5 class="fw-bold text-success">Congrats! Anda terpilih bekerja</h5>
+                    <p>
+                        Anda akan segera mendapatkan instruksi selanjutnya dari perusahaan.
+                        Silahkan periksa email Anda secara berkala.
+                    </p>
+                }
+                else if (!Model.IsHired && Model.CompanyJob.IsOpen)
+                {
+                    <hr>
+                    <h5 class="fw-bold text-warning">Application in Review</h5>
+                    <p>
+                        Lamaran Anda sedang dalam proses review oleh perusahaan.
+                        Mohon menunggu informasi selanjutnya.
+                    </p>
+                }
+                else
+                {
+                    <hr>
+                    <h5 class="fw-bold text-danger">Sorry! Anda belum beruntung</h5>
+                    <p>
+                        Silahkan mencoba apply pada pekerjaan lainnya yang tersedia.
+                    </p>
+                }
+
+                <!-- ACTION -->
+                <div class="d-flex gap-3">
+                    <a asp-controller="Home" asp-action="Detail" asp-route-id="@Model.CompanyJobId"
+                       class="btn btn-warning rounded-pill px-5 py-3 fw-bold">
+                        Preview
+                    </a>
+                    <a asp-controller="Home" asp-action="Dashboard"
+                       class="btn btn-primary rounded-pill px-5 py-3 fw-bold">
+                        Explore Jobs
+                    </a>
+
+                    
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

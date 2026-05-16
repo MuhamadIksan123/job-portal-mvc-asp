@@ -1,0 +1,114 @@
+@model Contact
+@{
+    Layout = "/Views/Shared/_DashboardLayout.cshtml";
+    ViewData["Title"] = "Contact - Job Portal";
+}
+
+<style>
+    body {
+        background: radial-gradient(circle at top right, #1d0f4a, #05001c);
+    }
+
+    .contact-card {
+        background: #0c0636;
+        border-radius: 24px;
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    }
+
+    .contact-title {
+        color: #fff;
+        font-weight: 700;
+    }
+
+    .contact-desc {
+        color: #b6b3d8;
+        font-size: 14px;
+    }
+
+    .form-control {
+        background: #120a4f;
+        border: 1px solid #2b237a;
+        color: #fff;
+        border-radius: 14px;
+        padding: 14px 18px;
+    }
+
+        .form-control::placeholder {
+            color: #8f8ccf;
+        }
+
+        .form-control:focus {
+            background: #120a4f;
+            border-color: #ff7a29;
+            box-shadow: none;
+            color: #fff;
+        }
+
+    .btn-send {
+        background: #ff7a29;
+        color: #fff;
+        border-radius: 999px;
+        padding: 12px 28px;
+        font-weight: 600;
+        border: none;
+        transition: .3s;
+    }
+
+        .btn-send:hover {
+            background: #ff6b2c;
+            transform: translateY(-1px);
+        }
+</style>
+
+<div class="container my-5 py-3 d-flex align-items-center">
+    <div class="row justify-content-center w-100">
+
+        <!-- RESPONSIVE COLUMN -->
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+
+            <div class="contact-card">
+                <h3 class="contact-title mb-2">Contact Us</h3>
+                <p class="contact-desc mb-4">
+                    Have a question or feedback? Send your message to the JOBANK team.
+                </p>
+
+                <div asp-validation-summary="All"></div>
+
+                <form asp-action="Contact" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <!-- SUBJECT -->
+                    <div class="mb-3">
+                        <label asp-for="Subject" class="text-white mb-1"></label>
+                        <input asp-for="Subject"
+                               class="form-control"
+                               placeholder="Enter subject..." />
+                        <span asp-validation-for="Subject" class="text-danger"></span>
+                    </div>
+
+                    <!-- MESSAGE -->
+                    <div class="mb-4">
+                        <label asp-for="Message" class="text-white mb-1"></label>
+                        <textarea asp-for="Message"
+                                  rows="5"
+                                  class="form-control"
+                                  placeholder="Write your message..."></textarea>
+                        <span asp-validation-for="Message" class="text-danger"></span>
+                    </div>
+                    @if (!User.Identity.IsAuthenticated)
+                    {
+                        <a class="btn btn-send w-100" asp-area="Identity" asp-page="/Account/Login" asp-rounte-returnUrl="@Context.Request.Path">Send Message</a>
+                    }
+                    else
+                    {
+                        <button type="submit" class="btn btn-send w-100">
+                            Send Message
+                        </button>
+                    }
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>

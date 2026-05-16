@@ -1,0 +1,259 @@
+@page
+@model RegisterModel
+@{
+    Layout = "/Views/Shared/_AuthLayout.cshtml";
+}
+
+<style>
+    .auth-container {
+        min-height: 100vh;
+        display: flex;
+    }
+
+    .auth-left {
+        width: 640px;
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+        border-right: 1px solid #e8e4f8;
+    }
+
+        .auth-left img.bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .testimonial {
+        position: absolute;
+        bottom: 30px;
+        left: 30px;
+        right: 30px;
+        background: #fff;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 8px 30px rgba(14,1,64,.08);
+        border: 1px solid #e8e4f8;
+    }
+
+    .auth-right {
+        margin-left: 640px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 0 0;
+    }
+
+    .form-wrapper {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .form-control.rounded-pill,
+    .form-select.rounded-pill {
+        padding: 14px 24px;
+    }
+
+    .avatar-box {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+        border: 1px solid #ddd;
+    }
+
+    .account-type {
+        border: 1px solid #0E0140;
+        border-radius: 20px;
+        padding: 24px;
+        text-align: center;
+        cursor: pointer;
+        position: relative;
+    }
+
+        .account-type input {
+            display: none;
+        }
+
+        .account-type.active {
+            border: 2px solid #FF6B2C;
+        }
+
+    .btn-orange {
+        background: #FF6B2C;
+        color: #fff;
+        font-weight: 600;
+        border-radius: 999px;
+        padding: 14px;
+    }
+
+        .btn-orange:hover {
+            box-shadow: 0 10px 20px rgba(255,107,44,.4);
+        }
+</style>
+
+<div class="auth-container">
+
+    <!-- LEFT -->
+    <div class="auth-left">
+        <img src="~/assets/backgrounds/Working from Home with Pet Dog 1.png" class="bg" />
+
+        <div class="testimonial">
+            <p class="fw-semibold">
+                Jobank memberikan semangat baru setelah kena PHK, saya bisa belajar ilmu baru dan upgrade portfolio lalu mendapatkan pekerjaan remote dengan gaji cukup ideal! mantap.
+            </p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <div class="d-flex align-items-center gap-3">
+                    <img src="~/assets/photos/photo1.png" class="rounded-circle" width="60" height="60" />
+                    <div>
+                        <div class="fw-semibold">Masayoshi</div>
+                        <small>Product Designer</small>
+                    </div>
+                </div>
+                <div>
+                    <img src="~/assets/icons/Star.svg" width="18" />
+                    <img src="~/assets/icons/Star.svg" width="18" />
+                    <img src="~/assets/icons/Star.svg" width="18" />
+                    <img src="~/assets/icons/Star.svg" width="18" />
+                    <img src="~/assets/icons/Star.svg" width="18" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="auth-right">
+        <div class="form-wrapper">
+
+            <img src="~/assets/logos/Logo-black.svg" height="32" class="mb-4" />
+
+            <h3 class="fw-bold mb-4">Create Account</h3>
+
+            <form asp-route-returnUrl="@Model.ReturnUrl" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- AVATAR -->
+                <div class="d-flex gap-3 align-items-center mb-4">
+                    <div class="avatar-box" onclick="document.getElementById('AvatarInput').click()">
+                        <img id="avatarPreview" src="~/assets/icons/upload-avatar.svg" class="w-100 h-100 object-fit-cover" />
+                    </div>
+                    <div>
+                        <div class="fw-semibold">Add Your Avatar</div>
+                        <small>Use professional photo for career</small>
+                    </div>
+                    <input asp-for="Input.Avatar" type="file" id="AvatarInput" hidden accept="image/*" onchange="previewAvatar(this)" />
+                    <span asp-validation-for="Input.Avatar" class="text-danger"></span>
+                </div>
+
+                <!-- FULL NAME -->
+                <div class="mb-3">
+                    <label class="fw-semibold">Full Name</label>
+                    <input asp-for="Input.Name" class="form-control rounded-pill" placeholder="Write your full name" />
+                    <span asp-validation-for="Input.Name" class="text-danger"></span>
+                </div>
+
+                <!-- EMAIL -->
+                <div class="mb-3">
+                    <label class="fw-semibold">Email Address</label>
+                    <input asp-for="Input.Email" class="form-control rounded-pill" placeholder="name@example.com" />
+                    <span asp-validation-for="Input.Email" class="text-danger"></span>
+                </div>
+
+                <!-- EMAIL -->
+                <div class="mb-3">
+                    <label class="fw-semibold">Phone Number</label>
+                    <input asp-for="Input.PhoneNumber" class="form-control rounded-pill" placeholder="+62812 xxx xxx" />
+                    <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-semibold">Occupation</label>
+                        <input asp-for="Input.Occupation" class="form-control rounded-pill" placeholder="Type here..." />
+                        <span asp-validation-for="Input.Occupation" class="text-danger"></span>
+
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="fw-semibold">Experience</label>
+                        <input asp-for="Input.Experience" class="form-control rounded-pill experience" placeholder="Type here..." />
+                        <span asp-validation-for="Input.Experience" class="text-danger"></span>
+
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="fw-semibold">Password</label>
+                    <input asp-for="Input.Password" class="form-control rounded-pill" />
+                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+
+                </div>
+
+                <div class="mb-4">
+                    <label class="fw-semibold">Confirm Password</label>
+                    <input asp-for="Input.ConfirmPassword" class="form-control rounded-pill" />
+                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+
+                </div>
+
+                <!-- ACCOUNT TYPE -->
+                <div class="mb-4">
+                    <label class="fw-semibold mb-2 d-block">Account Type</label>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label class="account-type w-100" onclick="selectRole(this)">
+                                <img src="~/assets/icons/briefcase.svg" width="40" />
+                                <div class="fw-semibold mt-2">As an Employer</div>
+                                <input type="radio" asp-for="Input.Role" value="Employer" />
+                            </label>
+                        </div>
+                        <div class="col-6">
+                            <label class="account-type w-100" onclick="selectRole(this)">
+                                <img src="~/assets/icons/building-4.svg" width="40" />
+                                <div class="fw-semibold mt-2">As an Manager</div>
+                                <input type="radio" asp-for="Input.Role" value="Manager" />
+                            </label>
+                        </div>
+                    </div>
+                    <span asp-validation-for="Input.Role" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-orange w-100 mb-3">
+                    Sign Up Now
+                </button>
+
+                <a asp-page="./Login" class="btn btn-outline-dark w-100 rounded-pill">
+                    Sign In to My Account
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function previewAvatar(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById('avatarPreview').src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function selectRole(el) {
+            document.querySelectorAll('.account-type').forEach(x => x.classList.remove('active'));
+            el.classList.add('active');
+            el.querySelector('input').checked = true;
+        }
+
+        $(document).on("focusin", ".experience", function () {
+            $(this).select();
+        });
+    </script>
+}

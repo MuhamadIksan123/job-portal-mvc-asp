@@ -1,0 +1,254 @@
+@model HomeDetailVM
+@{
+    Layout = "/Views/Shared/_DashboardLayout.cshtml";
+    ViewData["Title"] = "Detail - Job Portal";
+}
+
+<style>
+    /* ===== WRAPPER ===== */
+    .job-card {
+        border-radius: 24px;
+        overflow: hidden;
+    }
+
+    .carousel-cell {
+        width: 320px;
+    }
+
+    .job-detail-wrapper {
+        max-width: 900px;
+        padding: 0 15px;
+    }
+</style>
+
+<!-- JOB DETAIL -->
+<section class="container my-5">
+    <div class="job-detail-wrapper mx-auto">
+        <div class="bg-white job-card shadow">
+            @if(Model.CompanyJob.Thumbnail == null)
+            {
+               <img src="@Model.CompanyJob.Thumbnail" class="w-100" style="height:280px;object-fit:cover">
+            } else
+            {
+               <img src="@Model.CompanyJob.Thumbnail" class="w-100" style="height:280px;object-fit:cover">
+            }
+
+            <div class="p-5">
+
+                <span class="badge bg-purple mb-3">WE'RE HIRING!</span>
+
+                <h2 class="fw-bold">@Model.CompanyJob.Name</h2>
+                <p class="text-muted">@Model.CompanyJob.Category.Name • Posted @Model.CompanyJob.CreatedAt</p>
+
+                <div class="d-flex flex-wrap gap-4 my-4 fw-semibold justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="/assets/icons/note-favorite-orange.svg" width="24">
+                        <span>@Model.CompanyJob.Type</span>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="/assets/icons/personalcard-yellow.svg" width="24">
+                        <span>@Model.CompanyJob.SkillLabel</span>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="/assets/icons/moneys-cyan.svg" width="24">
+                        <span> Rp @string.Format("{0:N0}", Model.CompanyJob.Salary ?? 0)</span>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <img src="/assets/icons/location-purple.svg" width="24">
+                        <span>@Model.CompanyJob.Location</span>
+                    </div>
+                </div>
+
+                <h5 class="fw-bold mt-4">Overview</h5>
+                <p class="text-muted">
+                    @Model.CompanyJob.About
+                </p>
+
+                <h5 class="fw-bold mt-4">Responsibilities</h5>
+                <ul class="list-unstyled">
+                    @foreach (var r in Model.JobResponsibilities)
+                    {
+                        <li class="d-flex align-items-center gap-2 mb-2">
+                            <img src="/assets/icons/tick-circle.svg" width="20">
+                            <span>@r.Name</span>
+                        </li>
+                    }
+                </ul>
+
+                <h5 class="fw-bold mt-4">Qualifications</h5>
+                <ul class="list-unstyled">
+                    @foreach (var q in Model.JobQualifications)
+                    {
+                        <li class="d-flex align-items-center gap-2 mb-2">
+                            <img src="/assets/icons/tick-circle.svg" width="20">
+                            <span>@q.Name</span>
+                        </li>
+                    }
+                </ul>
+
+                <!-- COMPANY SECTION -->
+                <div class="mt-5">
+                    <h5 class="fw-bold mb-3">Company</h5>
+                    <div class="bg-white py-4 rounded-4">
+                        <div class="d-flex align-items-center gap-4 mb-3">
+
+                            <!-- LOGO -->
+                            <div class="rounded-3 d-flex align-items-center justify-content-center"
+                                 style="width:80px;height:80px;">
+                                <img src="@Model.CompanyJob.Company.Logo"
+                                     class="img-fluid"
+                                     alt="Company Logo">
+                            </div>
+
+                            <!-- COMPANY INFO -->
+                            <div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <h6 class="fw-bold mb-0">@Model.CompanyJob.Company.Name</h6>
+                                    <img src="/assets/icons/verify.svg"
+                                         width="18"
+                                         height="18"
+                                         alt="verified">
+                                </div>
+                                <small class="text-muted">12 Jobs Available</small>
+                            </div>
+                        </div>
+
+                        <!-- COMPANY DESCRIPTION -->
+                        <p class="text-muted mb-0">
+                            @Model.CompanyJob.Company.About
+                        </p>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-muted">🔒 We use Angga to secure your data</small>
+                    <div class="d-flex gap-2">
+                        @if  (!User.Identity.IsAuthenticated) 
+                            {
+                                <a class="btn btn-outline-secondary rounded-pill px-4" asp-area="Identity" asp-page="/Account/Login" asp-rounte-returnUrl="@Context.Request.Path">Bookmark</a>
+                            } else {
+                        <form asp-action="Bookmark" asp-route-id="@Model.CompanyJob.Id" method="post">
+                            
+                            @if (Model.IsBookmark)
+                            {
+                                <button type="submit" class="btn btn-secondary rounded-pill px-4">Bookmark</button>
+                            }
+                            else
+                            {
+                                <button type="submit" class="btn btn-outline-secondary rounded-pill px-4">Bookmark</button>
+
+                            }
+                        </form>
+                        }
+
+                        @if (Model.IsApplied)
+                        {
+                            <span class="d-flex text-success align-items-center justify-content-center">Anda sudah lamar pekerjaan ini</span>
+                        } else if (!Model.CompanyJob.IsOpen)
+                        {
+                            <div class="btn btn-secondary rounded-pill px-4">Closed</div>
+                        } else if  (!User.Identity.IsAuthenticated) 
+                        {
+                           <a class="btn btn-warning rounded-pill px-4" asp-area="Identity" asp-page="/Account/Login" asp-rounte-returnUrl="@Context.Request.Path">Apply Now</a>
+                        } else if (!User.IsInRole("Employer"))
+                        {
+                          <button type="button" class="btn btn-warning rounded-pill px-4" onclick="noAccessAlert()">
+                            Apply Now
+                          </button>
+                        } 
+                        else
+                        {
+                            <a class="btn btn-warning rounded-pill px-4" asp-controller="Home" asp-action="Apply" asp-route-id="@Model.CompanyJob.Id">Apply Now</a>
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<section class="my-5 container">
+    <h2 class="fw-bold fs-3 lh-base text-white">
+        Other Jobs You <br>
+        Might Interested
+    </h2>
+    @if (Model.CompanyJobs != null)
+    {
+        <div class="main-carousel">
+            @foreach (var j in Model.CompanyJobs)
+            {
+                <div class="carousel-cell px-2">
+                    <div class="bg-white text-dark p-4 my-1 shadow-sm" style="width:300px; border-radius:20px;">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                           <div class="rounded-circle d-flex align-items-center justify-content-center" style="width:70px;height:70px;overflow:hidden;background:#fff;">
+                             <img src="@(j.Company.Logo ?? "/images/default.jpeg")" style="max-width:100%; max-height:100%; object-fit:contain;">
+                           </div>
+                            <div>
+                                <p class="fw-semibold mb-0">@j.Company.Name</p>
+                                <small class="text-muted">
+                                    Posted @(j.CreatedAt?.ToString("MMM dd, yyyy") ?? "-")
+                                </small>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <h5 class="fw-bold">@j.Name</h5>
+
+                        <div class="mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-clock-fill text-warning"></i>
+                                <span>@j.Type</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mt-1">
+                                <i class="bi bi-geo-alt-fill text-primary"></i>
+                                <span>@j.Location</span>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>
+                                    Rp @string.Format("{0:N0}", j.Salary ?? 0)
+                                </strong>
+                                <div class="text-muted small">/month</div>
+                            </div>
+                            <a class="btn btn-warning text-white rounded-pill px-3 py-1 fw-bold" asp-controller="Home" asp-action="Detail" asp-route-id="@j.Id">Details</a>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <!-- EMPTY STATE -->
+        <div class="text-center text-white py-5">
+            <h5 class="fw-semibold mb-2">Tidak ada kategori</h5>
+            <p class="mb-0">Kategori pekerjaan belum tersedia saat ini.</p>
+        </div>
+    }
+</section>
+
+<script>
+    function noAccessAlert() {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Akses Ditolak',
+            text: 'Role anda tidak dapat mengakses halaman ini'
+        });
+    }
+</script>
+
+
+

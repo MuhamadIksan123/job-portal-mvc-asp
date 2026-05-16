@@ -1,0 +1,219 @@
+@model CompanyJobDetailVM2
+
+@{
+    ViewData["Title"] = "Project Details";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-xl-10">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <!-- HEADER -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="@Url.Content(Model.CompanyJob.Thumbnail)"
+                                 class="rounded"
+                                 style="width:120px;height:90px;object-fit:cover;" />
+
+                            <div>
+                                <h4 class="fw-bold mb-1">
+                                    @Model.CompanyJob.Name
+                                    <span class="badge @(Model.CompanyJob.IsOpen ? "bg-success" : "bg-secondary") fs-6">
+                                        @(Model.CompanyJob.IsOpen ? "Open" : "Closed")
+                                    </span>
+                                </h4>
+                                <small class="text-muted">@Model.CompanyJob.Category.Name</small>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            @if(Model.CompanyJob.IsOpen)
+                            {
+                                <form asp-action="CloasedJob" method="post" asp-route-id="@Model.CompanyJob.Id">
+                                    <button type="button" class="btn btn-success" onclick="confirmThis(this)">
+                                        CLICK FOR CLOSED
+                                    </button>
+                                </form>
+                                <a asp-action="Upsert" asp-route-id="@Model.CompanyJob.Id" class="btn btn-primary">Edit Job</a>
+                            }
+                            <a asp-area="Employer" asp-controller="" asp-action="Detail" asp-route-id="@Model.CompanyJob.Id" class="btn btn-warning text-white">
+                                Preview
+                            </a>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <!-- JOB INFO -->
+                    <div class="row text-center mb-4">
+                        <div class="col-md-3">
+                            <small class="text-muted">Salary</small>
+                            <h5 class="fw-bold">
+                                Rp @Model.CompanyJob.Salary?.ToString("N0")
+                            </h5>
+                        </div>
+
+                        <div class="col-md-3">
+                            <small class="text-muted">Job Type</small>
+                            <h5 class="fw-bold">@Model.CompanyJob.Type</h5>
+                        </div>
+
+                        <div class="col-md-3">
+                            <small class="text-muted">Location</small>
+                            <h5 class="fw-bold">@Model.CompanyJob.Location</h5>
+                        </div>
+
+                        <div class="col-md-3">
+                            <small class="text-muted">Level</small>
+                            <h5 class="fw-bold">@Model.CompanyJob.SkillLabel</h5>
+                        </div>
+                    </div>
+
+                    <!-- ABOUT -->
+                    <div class="mb-4">
+                        <h5 class="fw-bold">About</h5>
+                        <p class="text-muted">@Model.CompanyJob.About</p>
+                    </div>
+
+                    <!-- RESPONSIBILITIES & QUALIFICATIONS -->
+
+                    <div class="row mb-4">
+                        @if (Model.JobResponsibilities.Any())
+                        {
+                            <div class="col-md-6">
+                                <h5 class="fw-bold">Responsibilities</h5>
+                                <ul class="list-group list-group-flush">
+                                    @foreach (var r in Model.JobResponsibilities)
+                                    {
+                                        <li class="list-group-item">
+                                            @r.Name
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+
+                        @if (Model.JobQualifications.Any())
+                        {
+                            <div class="col-md-6">
+                                <h5 class="fw-bold">Qualifications</h5>
+                                <ul class="list-group list-group-flush">
+                                    @foreach (var q in Model.JobQualifications)
+                                    {
+                                        <li class="list-group-item">
+                                            @q.Name
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                    </div>
+
+                    <hr />
+
+                    <!-- CANDIDATES -->
+                    <h5 class="fw-bold mb-3">Candidates</h5>
+
+                    @if (Model.JobCandidates.Any())
+                    {
+                        foreach (var candidate in Model.JobCandidates)
+                        {
+                            <div class="d-flex justify-content-between align-items-center border rounded p-3 mb-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="@Url.Content(candidate.CompanyJob.Thumbnail)"
+                                         class="rounded-circle"
+                                         style="width:70px;height:70px;object-fit:cover;" />
+                                    <div>
+                                        <h6 class="fw-bold mb-0">
+                                            @candidate.Candidate.Name
+                                            <span class="badge @(candidate.IsHired ? "bg-success" : (Model.CompanyJob.IsOpen ? "bg-warning" : "bg-danger"))">
+                                                @(candidate.IsHired ? "HIRED" : (candidate.CompanyJob.IsOpen ? "WAITING" : "REJECTED"))
+                                            </span>
+                                        </h6>
+                                        <small class="text-muted">
+                                            @candidate.Candidate.Occupation -
+                                            @candidate.Candidate.Experience yrs exp
+                                        </small>
+
+                                        @if (candidate.IsHired)
+                                        {
+                                            @if (!string.IsNullOrEmpty(candidate.Candidate.Email))
+                                            {
+                                                <small class="mb-1 d-flex align-items-center gap-2">
+                                                    <i class="bi bi-envelope-fill text-primary"></i>
+                                                    <a href="https://wa.me/@candidate.Candidate.Email" target="_blank"
+                                                       class="text-dark text-decoration-none">
+                                                        @candidate.Candidate.Email
+                                                    </a>
+                                                </small>
+                                            }
+
+                                            @if (candidate.Candidate.PhoneNumber != null)
+                                            {
+                                                <small class="mb-1 d-flex align-items-center gap-2">
+                                                    <i class="bi bi-telephone-fill text-success"></i>
+                                                    <strong>Phone:</strong>
+                                                    <a href="https://wa.me/@candidate.Candidate.PhoneNumber" target="_blank"
+                                                       class="text-dark text-decoration-none">
+                                                        @candidate.Candidate.PhoneNumber
+                                                    </a>
+                                                </small>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-center gap-3">
+                                    @if (candidate.CompanyJob.IsOpen)
+                                    {
+                                        <form asp-action="HireCandidate" method="post" asp-route-id="@candidate.Id" asp-route-page="Detail">
+                                            <button type="button" class="btn @(candidate.IsHired ? "btn-success" : "btn-warning")" onclick="confirmThis(this)"
+                                                    disabled="@(!candidate.CompanyJob.IsOpen)"
+                                                    @(candidate.CompanyJob.IsOpen ? "" : "disabled")>
+                                                @(candidate.IsHired ? "CLICK FOR WAITING" :  "CLICK FOR HIRED")
+                                            </button>
+                                        </form>
+                                    }
+                                    
+
+                                    <a asp-controller="CompanyJob"
+                                       asp-action="DetailUser" asp-route-id="@candidate.Id" class="btn btn-primary">
+                                        Details
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-muted">
+                            Belum ada candidate yang tertarik pada project ini
+                        </p>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function confirmThis(btn) {
+        const form = btn.closest("form");
+
+        Swal.fire({
+          title: "Are you sure?",
+          text: "You won't be able to revert this!",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#3085d6",
+          cancelButtonColor: "#d33",
+          confirmButtonText: "Yes"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                form.submit();
+             }
+        });
+    }
+</script>

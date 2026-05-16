@@ -1,0 +1,51 @@
+@model List<JobCandidate>
+
+@{
+    ViewData["Title"] = "Listing Job";
+}
+
+<h4 class="py-3 mb-4">Listing Job</h4>
+
+<table class="table table-bordered mt-2">
+    <thead>
+        <tr>
+            <th>Thumbnail</th>
+            <th>Name</th>
+            <th>Company</th>
+            <th>Salary</th>
+            <th>Status Job</th>
+            <th>Status Candidate</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <img src="@(string.IsNullOrEmpty(item.CompanyJob.Thumbnail) ? "/images/default.jpeg" : item.CompanyJob.Thumbnail)"
+                     width="80" style="border-radius:5px;" />
+            </td>
+            <td>@item.CompanyJob.Name</td>
+            <td>@item.CompanyJob.Company.Name</td>
+                <td>Rp @string.Format("{0:N0}", item.CompanyJob.Salary ?? 0)</td>
+            <td>
+                <span class="badge @(item.CompanyJob.IsOpen ? "bg-success" : "bg-secondary")">
+                    @(item.CompanyJob.IsOpen ? "Open" : "Closed")
+                </span>
+            </td>
+            <td>
+                <span class="badge @(item.IsHired ? "bg-success" : (item.CompanyJob.IsOpen ? "bg-warning" : "bg-danger"))">
+                    @(item.IsHired ? "Hired" : (item.CompanyJob.IsOpen ? "Waiting" : "Rejected"))
+               </span>
+              </td>
+            <td>
+                <a 
+                   asp-action="Detail2"
+                   asp-route-id="@item.Id"
+                   class="btn btn-primary">Detail</a>
+            </td>
+        </tr>
+                }
+    </tbody>
+</table>

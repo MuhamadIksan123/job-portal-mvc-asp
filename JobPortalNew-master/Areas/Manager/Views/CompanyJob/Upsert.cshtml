@@ -1,0 +1,108 @@
+@model CompanyJobVM
+@{
+    ViewData["Title"] = "Company Job Page";
+}
+
+<h4 class="py-3 mb-4">Company Job Page</h4>
+
+<div asp-validation-summary="All"></div>
+<form method="post" enctype="multipart/form-data">
+    <div class="row">
+        <div class="col-12 col-md-6 mb-3">
+            <input asp-for="CompanyJob.Id" hidden />
+            <input asp-for="CompanyJob.Thumbnail" hidden />
+            <div class="mb-2">
+                <label asp-for="CompanyJob.Name" class="form-label">Job Name</label>
+                <input asp-for="CompanyJob.Name" class="form-control" />
+            </div>
+            <div class="mb-2">
+                <label asp-for="CompanyJob.Type" class="form-label"></label>
+                <select asp-for="CompanyJob.Type" class="form-select" id="Type">
+                    <option value="" selected disabled>-- Select Type --</option>
+                    <option value="Full-Time">Full-Time</option>
+                    <option value="Part-Time">Part-Time</option>
+                    <option value="Contract">Contract</option>
+                </select>
+            </div>
+            <div class="mb-2">
+                <label asp-for="CompanyJob.Salary" class="form-label"></label>
+                <input asp-for="CompanyJob.Salary" class="form-control salary" />
+            </div>
+            <div class="mb-2">
+                <label asp-for="CompanyJob.Location" class="form-label"></label>
+                <input asp-for="CompanyJob.Location" class="form-control" id="CompanyJob_Salary" />
+            </div>
+            <div class="col-2 pt-2">
+                <img src="@(!string.IsNullOrEmpty(Model.CompanyJob.Thumbnail) ? Model.CompanyJob.Thumbnail : "/images/default.jpeg")"
+                     width="100%" style="border-radius:5px; border:1px solid #bbb9b9" id="imgPreview" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="CompanyJob.Thumbnail" class="form-label">Thumbnail</label>
+                <input type="file" id="uploadBox" name="file" class="form-control" accept="image/*" onchange="previewImg(this)" />
+            </div>
+            <div class="mb-2">
+                <label asp-for="CompanyJob.SkillLabel" class="form-label"></label>
+                <select asp-for="CompanyJob.SkillLabel" class="form-select" id="Type">
+                    <option value="" selected disabled>-- Select Level --</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Senior">Senior</option>
+                </select>
+            </div>
+            <div>
+                <label asp-for="CompanyJob.CategoryId" class="form-label">Category</label>
+                <select asp-for="@Model.CompanyJob.CategoryId" asp-items="@Model.CategoryList" class="form-select">
+                    <option value="" selected disabled>-- Select Category --</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 mb-3">
+            <div class="mb-2">
+                <label asp-for="CompanyJob.About" class="form-label">About</label>
+                <textarea rows="4" asp-for="CompanyJob.About" class="form-control"></textarea>
+            </div>
+            <div class="mb-2">
+                <label asp-for="CompanyJob.Name" class="form-label">Responsibilites</label>
+                @for (var i = 0; i < 4; i++)
+                {
+                    <input asp-for="Responsibilites[i]" class="form-control mb-3" />
+                }
+            </div>
+            <div>
+                <label asp-for="CompanyJob.Name" class="form-label">Qualifications</label>
+                @for (var i = 0; i < 4; i++)
+                {
+                    <input asp-for="Qualifications[i]" class="form-control mb-3" />
+                }
+            </div>
+            <div>
+                <button class="btn btn-primary mt-2">Submit</button>
+            </div>
+        </div>
+    </div>
+
+
+</form>
+<script>
+    $(document).on("focusin", ".salary", function () {
+        $(this).select();
+    });
+
+     $('form').on('submit', function () {
+        const salary = $('.salary');
+        if (salary.val().trim() === '') {
+            salary.val(0);
+        }
+    });
+
+    function previewImg(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById('imgPreview').src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+</script>

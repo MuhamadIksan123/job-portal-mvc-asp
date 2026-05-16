@@ -1,0 +1,68 @@
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.deps.json
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.pdb
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.Models.pdb
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.csproj.AssemblyReference.cache
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.AssemblyInfoInputs.cache
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.AssemblyInfo.cs
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.csproj.CoreCompileInputs.cache
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPorta.771EB68A.Up2Date
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\obj\Debug\net8.0\refint\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.pdb
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\obj\Debug\net8.0\ref\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.runtimeconfig.json
+D:\Programming\Project\AspNet\JobPortalNew\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.genruntimeconfig.cache
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.deps.json
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.runtimeconfig.json
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.pdb
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.Models.pdb
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.csproj.AssemblyReference.cache
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.AssemblyInfoInputs.cache
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.AssemblyInfo.cs
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.csproj.CoreCompileInputs.cache
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPorta.771EB68A.Up2Date
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\obj\Debug\net8.0\refint\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.pdb
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.genruntimeconfig.cache
+D:\Programming\Project\AspNet\JobPortalNew - Sebelum Tambah User Role\JobPortalNew.DataAccesss\obj\Debug\net8.0\ref\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.deps.json
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.runtimeconfig.json
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.pdb
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.Models.pdb
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.csproj.AssemblyReference.cache
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.AssemblyInfoInputs.cache
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.AssemblyInfo.cs
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.csproj.CoreCompileInputs.cache
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPorta.771EB68A.Up2Date
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\obj\Debug\net8.0\refint\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.pdb
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.genruntimeconfig.cache
+D:\Programming\Project\AspNet\NewFolder\JobPortalNew.DataAccesss\obj\Debug\net8.0\ref\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.deps.json
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.runtimeconfig.json
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.DataAccesss.pdb
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.Models.dll
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\bin\Debug\net8.0\JobPortalNew.Models.pdb
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.csproj.AssemblyReference.cache
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.GeneratedMSBuildEditorConfig.editorconfig
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.AssemblyInfoInputs.cache
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.AssemblyInfo.cs
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.csproj.CoreCompileInputs.cache
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPorta.771EB68A.Up2Date
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\obj\Debug\net8.0\refint\JobPortalNew.DataAccesss.dll
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.pdb
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\obj\Debug\net8.0\JobPortalNew.DataAccesss.genruntimeconfig.cache
+D:\Programming\Project\AspNet\JobPortal\JobPortalNew.DataAccesss\obj\Debug\net8.0\ref\JobPortalNew.DataAccesss.dll

@@ -1,0 +1,78 @@
+@{
+    TempData.Keep();
+    string? currentPage = ViewContext.HttpContext.Request.Path;
+}
+
+<!-- Menu -->
+@* ! Do this simple *@
+<aside id="layout-menu" class="layout-menu menu-vertical menu">
+
+    @* ! Hide app brand if navbar-full *@
+    <div class='app-brand demo @((@ViewData["navbarFull"] != null && Convert.ToBoolean(@ViewData["navbarFull"])) ? "d-xl-none" : "")'>
+        <a asp-controller="Home" asp-action="Index" class="app-brand-link">
+            <span class="app-brand-logo demo">
+                @await Html.PartialAsync("../_Partials/_Macros")
+            </span>
+            <span class="app-brand-text demo menu-text fw-bold ms-3">@TempData.Peek("appName")</span>
+        </a>
+
+        <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+            <i class="icon-base ti menu-toggle-icon d-none d-xl-block"></i>
+            <i class="icon-base ti tabler-x d-block d-xl-none"></i>
+        </a>
+    </div>
+
+    <div class="menu-inner-shadow"></div>
+
+    @* ! Starter Kit menu-items *@
+    <ul class="menu-inner py-1">
+        <li class='menu-item@(currentPage == "/" ? " active" : "")'>
+            <a asp-area="Employer" asp-controller="Home" asp-action="Index" class="menu-link">
+                <i class="menu-icon icon-base ti tabler-smart-home"></i>
+                <div data-i18n="Dashboard">Dashboard</div>
+            </a>
+        </li>
+        @if (User.IsInRole(SD.Role_Super_Admin))
+        {
+            <li class='menu-item@(currentPage == "/Category" ? " active" : "")'>
+                <a asp-area="SuperAdmin" asp-controller="Category" asp-action="Index" class="menu-link">
+                    <i class="menu-icon icon-base ti tabler-app-window"></i>
+                    <div data-i18n="Category">Category</div>
+                </a>
+            </li>
+            <li class='menu-item@(currentPage == "/Contact" ? " active" : "")'>
+                <a asp-area="SuperAdmin" asp-controller="Contact" asp-action="Index" class="menu-link">
+                    <i class="menu-icon icon-base ti tabler-app-window"></i>
+                    <div data-i18n="Contact">Contact</div>
+                </a>
+            </li>
+        }
+       @if (User.IsInRole(SD.Role_Manager))
+            {
+               <li class='menu-item@(currentPage == "/Company" ? " active" : "")'>
+            <a asp-area="Manager" asp-controller="Company" asp-action="Upsert" class="menu-link">
+                <i class="menu-icon icon-base ti tabler-app-window"></i>
+                <div data-i18n="Company">Company</div>
+            </a>
+        </li>
+        <li class='menu-item@(currentPage == "/CompanyJob" ? " active" : "")'>
+            <a asp-area="Manager" asp-controller="CompanyJob" asp-action="Index" class="menu-link">
+                <i class="menu-icon icon-base ti tabler-app-window"></i>
+                <div data-i18n="CompanyJob">Company Job</div>
+            </a>
+        </li>
+            }
+       @if (User.IsInRole(SD.Role_Employer))
+            {
+              <li class='menu-item@(currentPage == "/ListingJob" ? " active" : "")'>
+            <a asp-area="Employer" asp-controller="ListingJob" asp-action="Index" class="menu-link">
+                <i class="menu-icon icon-base ti tabler-app-window"></i>
+                <div data-i18n="ListingJob">Listing Job</div>
+            </a>
+        </li>
+            }
+        
+    </ul>
+
+</aside>
+<!-- / Menu -->

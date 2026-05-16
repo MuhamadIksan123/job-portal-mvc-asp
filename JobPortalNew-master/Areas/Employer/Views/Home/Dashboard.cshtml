@@ -1,0 +1,198 @@
+@model DashboardVM
+@{
+
+    Layout = "/Views/Shared/_DashboardLayout.cshtml";
+    ViewData["Title"] = "Dashboard - Job Portal";
+}
+<style>
+    body {
+        color: #fff;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    .category-card {
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        color: black;
+    }
+
+        .category-card:hover {
+            box-shadow: 0 8px 30px rgba(14, 1, 64, 0.15);
+            border: 2px solid #ff6b2c;
+        }
+
+    .carousel-cell {
+        margin-right: 20px;
+    }
+</style>
+<!-- HERO -->
+<header class="container mt-5">
+    <div class="row align-items-center">
+        <div class="col-lg-6">
+            <span class="badge bg-light text-dark mb-3">🚀 Helped 5 Million People Worldwide Grow Career</span>
+            <h1 class="hero-title mt-3">We Help You<br>Get Dream Job</h1>
+            <p class="fs-5 mt-3">Must trusted platform to build new career and get an happy job better than before</p>
+                <a asp-area="Employer" asp-controller="Home" asp-action="Search" class="btn btn-signup fw-semibold px-4">Explore Now</a>
+        </div>
+        <div class="col-lg-6 text-center">
+            <img src="/images/backgrounds/hero.png" class="img-fluid rounded">
+        </div>
+    </div>
+</header>
+
+<!-- CATEGORIES -->
+<section class="container mt-5">
+    <h2 class="fw-bold mb-4">Browse by Job Categories</h2>
+    @if (Model.Categories != null && Model.Categories.Any())
+    {
+        <div class="row g-4">
+            @foreach (var c in Model.Categories)
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <a asp-controller="Home" asp-action="Category" asp-route-id="@c.Id" class="text-decoration-none">
+                        <div class="card h-100 border shadow-sm category-card hover-shadow">
+                            <div class="card-body d-flex flex-column gap-4">
+                                <!-- ICON -->
+                                <div class="icon-wrapper">
+                                    <img src="@(string.IsNullOrEmpty(c.Icon) ? "/images/default.jpeg" : c.Icon)"
+                                         class="img-fluid rounded-circle"
+                                         style="width:60px;height:60px;object-fit:cover;"
+                                         alt="icon">
+                                </div>
+                                <!-- TEXT -->
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="fw-bold mb-1">@c.Name</h5>
+                                        <p class="mb-0 text-muted">@c.TotalJobs</p>
+                                    </div>
+                                    <img src="/images/icons/arrow-circle-right.svg"
+                                         style="width:24px;"
+                                         alt="arrow">
+                                </div>
+
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <!-- EMPTY STATE -->
+        <div class="text-center text-white py-5">
+            <h5 class="fw-semibold mb-2">Tidak ada Lowongan Pekerjaan</h5>
+            <p class="mb-0">Lowongan pekerjaan belum tersedia saat ini.</p>
+        </div>
+    }
+</section>
+
+<section class="my-5 container">
+    <h2 class="fw-bold mb-4 text-white">Latest Jobs</h2>
+
+    @if (Model.CompanyJobs != null && Model.CompanyJobs.Any())
+    {
+        <div class="row g-4">
+            @foreach (var j in Model.CompanyJobs)
+            {
+                <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12">
+                    <div class="bg-white text-dark p-4 shadow-sm h-100"
+                         style="border-radius:20px;">
+
+                        <!-- COMPANY -->
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center"
+                                 style="width:70px;height:70px;overflow:hidden;background:#fff;">
+                                <img src="@(j.Company.Logo ?? "/images/default.jpeg")"
+                                     class="img-fluid"
+                                     style="object-fit:contain;">
+                            </div>
+                            <div>
+                                <p class="fw-semibold mb-0">@j.Company.Name</p>
+                                <small class="text-muted">
+                                    Posted @(j.CreatedAt?.ToString("MMM dd, yyyy") ?? "-")
+                                </small>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <h5 class="fw-bold">
+                            @j.Name
+                        </h5>
+                       
+
+                        <div class="mb-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-clock-fill text-warning"></i>
+                                <span>@j.Type</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mt-1">
+                                <i class="bi bi-geo-alt-fill text-primary"></i>
+                                <span>@j.Location</span>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>
+                                    Rp @string.Format("{0:N0}", j.Salary ?? 0)
+                                </strong>
+                                <div class="d-flex align-items-center gap-2 small">
+                                    <div class="text-muted">/month </div>
+                                    @if (j.IsOpen)
+                                    {
+                                        <span class="badge bg-success">
+                                            Open
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            Closed
+                                        </span>
+                                    }
+                                </div>
+                               
+                            </div>
+
+                            <a class="btn btn-warning text-white rounded-pill px-3 py-1 fw-bold"
+                               asp-controller="Home"
+                               asp-action="Detail"
+                               asp-route-id="@j.Id">
+                                Details
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="text-center mt-5">
+            <a asp-controller="Home"
+               asp-action="Search"
+               class="btn btn-outline-light btn-lg px-5 rounded-pill fw-semibold d-inline-flex align-items-center gap-2">
+                <i class="bi bi-briefcase-fill"></i>
+                View More Jobs
+                <i class="bi bi-arrow-right-circle-fill"></i>
+            </a>
+        </div>
+      }
+    else
+    {
+        <!-- EMPTY STATE -->
+        <div class="text-center text-white py-5">
+            <h5 class="fw-semibold mb-2">Tidak ada Lowongan Pekerjaan</h5>
+            <p class="mb-0">Lowongan pekerjaan belum tersedia saat ini.</p>
+        </div>
+    }
+</section>
+
+
+

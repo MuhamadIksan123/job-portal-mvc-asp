@@ -1,0 +1,131 @@
+@page
+@model LoginModel
+
+@{
+    Layout = "/Views/Shared/_AuthLayout.cshtml";
+}
+    <style>
+        .object-fit-cover {
+            object-fit: cover;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,.15);
+        }
+
+        .form-control-custom {
+            height: 52px;
+            border-radius: 14px;
+        }
+
+        .btn-orange {
+            height: 52px;
+            border-radius: 14px;
+            background: #ff7a00;
+            color: #fff;
+            font-weight: 600;
+        }
+
+            .btn-orange:hover {
+                background: #e96f00;
+                color: #fff;
+            }
+
+        .btn-outline-dark-rounded {
+            height: 52px;
+            border-radius: 14px;
+        }
+    </style>
+    <div class="container-fluid min-vh-100">
+        <div class="row min-vh-100">
+
+            <!-- LEFT -->
+            <div class="col-lg-5 d-none d-lg-block position-relative p-0">
+                <img src="~/assets/backgrounds/Smiley Woman on Floor.png"
+                     class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" />
+
+                <div class="position-absolute bottom-0 p-4 w-100">
+                    <div class="testimonial-card p-4 mx-auto" style="max-width:590px">
+                        <p class="fw-semibold">
+                            Berkat Jobank saya bisa bekerja dari rumah dengan santai tanpa harus macet-macetan.
+                            Seluruh lokernya juga aman bebas dari penipuan.
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="~/assets/photos/photo2.png"
+                                     class="rounded-circle"
+                                     width="56" height="56" />
+                                <div>
+                                    <div class="fw-semibold">Shayna Angga</div>
+                                    <small>Programmer</small>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-1">
+                                <img src="~/assets/icons/Star.svg" width="18" />
+                                <img src="~/assets/icons/Star.svg" width="18" />
+                                <img src="~/assets/icons/Star.svg" width="18" />
+                                <img src="~/assets/icons/Star.svg" width="18" />
+                                <img src="~/assets/icons/Star.svg" width="18" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="col-lg-7 d-flex justify-content-center align-items-center">
+                <div style="width:500px" class="px-4">
+
+                    <div class="mb-5">
+                        <img src="~/assets/logos/Logo-black.svg" height="32" />
+                    </div>
+
+                    <form method="post">
+                        <h1 class="fw-bold mb-4">Sign In</h1>
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Email" class="fw-semibold mb-1"></label>
+                            <input asp-for="Input.Email" class="form-control form-control-custom"
+                                   placeholder="Write your email address" />
+                            <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-2">
+                            <label asp-for="Input.Password" class="fw-semibold mb-1"></label>
+                            <input asp-for="Input.Password" class="form-control form-control-custom"
+                                   placeholder="Write your password" />
+                            <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <a asp-page="./ForgotPassword" class="small text-decoration-none">
+                                Forgot Password
+                            </a>
+                        </div>
+
+                        <button type="submit" class="btn btn-orange w-100 mb-3">
+                            Sign In to My Account
+                        </button>
+
+                        <a asp-page="./Register"
+                           asp-route-returnUrl="@Model.ReturnUrl"
+                           class="btn btn-outline-dark btn-outline-dark-rounded w-100">
+                            Create New Account
+                        </a>
+
+                        <div class="d-flex align-items-center gap-2 mt-4">
+                            <img src="~/assets/icons/security-user.svg" width="18" />
+                            <small class="fw-semibold">We secure your data 100%</small>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
